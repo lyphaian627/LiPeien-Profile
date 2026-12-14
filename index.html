@@ -1,112 +1,209 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PEIEN ARCHIVE • Lý Phái Ân</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEIEN ARCHIVE | Lý Phái Ân - 李沛恩</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #f3f7fb; color: #1e293b; padding: 24px 16px; }
-    .container { max-width: 900px; margin: 0 auto; }
-    header { background: #ffffff; border-radius: 16px; padding: 28px 24px; text-align: center; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06); margin-bottom: 24px; }
-    header h1 { color: #2b6cb0; font-size: 26px; letter-spacing: 1px; margin-bottom: 8px; }
-    header p { color: #64748b; font-size: 15px; }
-    .tabs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
-    .tab-btn { background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 8px 18px; border-radius: 999px; cursor: pointer; font-weight: 500; transition: 0.2s; }
-    .tab-btn.active, .tab-btn:hover { background: #2b6cb0; color: #ffffff; border-color: #2b6cb0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-    .card { background: #ffffff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05); display: flex; flex-direction: column; }
-    .card img { width: 100%; height: 180px; object-fit: cover; background: #e2e8f0; }
-    .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-    .badge { display: inline-block; width: fit-content; background: #e0f2fe; color: #0369a1; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
-    .card-title { font-size: 17px; font-weight: 700; color: #0f172a; }
-    .card-date { font-size: 13px; color: #64748b; }
-    .card-desc { font-size: 14px; color: #475569; line-height: 1.5; }
-    .card-link { margin-top: auto; padding-top: 8px; color: #2b6cb0; text-decoration: none; font-weight: 600; font-size: 14px; }
-    .empty { text-align: center; color: #64748b; padding: 40px; background: #ffffff; border-radius: 14px; }
+    :root {
+      --primary: #B7E4F7;
+      --primary-dark: #5B9BB8;
+      --bg: #F6FBFE;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #D9EFFA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: linear-gradient(135deg, #B7E4F7 0%, #9AD3EE 100%);
+      padding: 2.5rem 1rem 2rem; text-align: center; color: #0F293A;
+      box-shadow: 0 4px 15px rgba(91, 155, 184, 0.15);
+    }
+    header h1 { font-size: 2rem; letter-spacing: 2px; margin-bottom: 0.3rem; }
+    header p { font-size: 0.95rem; opacity: 0.85; }
+    .main-nav {
+      display: flex; justify-content: center; gap: 0.6rem; padding: 1rem;
+      background: var(--card); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-btn {
+      padding: 0.6rem 1.4rem; border: 1.5px solid var(--primary);
+      background: transparent; border-radius: 99px; cursor: pointer;
+      font-weight: 600; color: var(--primary-dark); transition: 0.2s;
+    }
+    .nav-btn.active, .nav-btn:hover { background: var(--primary); color: #0F293A; }
+    .container { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem 3rem; }
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .sub-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .sub-btn {
+      padding: 0.45rem 1rem; border: none; background: #E3F4FC;
+      border-radius: 8px; cursor: pointer; font-size: 0.9rem; color: #1E4E68; font-weight: 500;
+    }
+    .sub-btn.active { background: var(--primary-dark); color: #fff; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem; margin-bottom: 1.2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .card h2 { color: var(--primary-dark); font-size: 1.25rem; margin-bottom: 1rem; border-left: 4px solid var(--primary); padding-left: 0.7rem; }
+    .card h3 { font-size: 1.05rem; margin: 1rem 0 0.5rem; color: #0F293A; }
+    ul { padding-left: 1.2rem; }
+    li { margin-bottom: 0.45rem; }
+    a { color: var(--primary-dark); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    .color-badge {
+      display: inline-block; padding: 0.25rem 0.8rem; border-radius: 6px;
+      background: #B7E4F7; color: #0F293A; font-weight: 700; border: 1px solid #8ECAE6;
+    }
+    .dynamic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .post-card { background: #FAFDFE; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; padding: 1rem; }
+    .post-card img { width: 100%; border-radius: 8px; margin-bottom: 0.7rem; object-fit: cover; max-height: 260px; }
+    .post-card h4 { margin-bottom: 0.4rem; color: #0F293A; }
+    .post-card p { font-size: 0.92rem; white-space: pre-line; color: var(--text); }
+    footer { text-align: center; padding: 1.5rem; color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>PEIEN ARCHIVE</h1>
-      <p>Lưu trữ thông tin, hoạt động và dự án của Lý Phái Ân</p>
-    </header>
 
-    <div class="tabs" id="filterTabs">
-      <button class="tab-btn active" data-cat="all">Tất cả</button>
-      <button class="tab-btn" data-cat="profile">Tiểu sử</button>
-      <button class="tab-btn" data-cat="film">Phim & Show</button>
-      <button class="tab-btn" data-cat="event">Sự kiện</button>
-      <button class="tab-btn" data-cat="project">Dự án</button>
+<header>
+  <h1>PEIEN ARCHIVE</h1>
+  <p>Lưu trữ thông tin Lý Phái Ân • 李沛恩 (Seeky Li)</p>
+</header>
+
+<nav class="main-nav">
+  <button class="nav-btn active" onclick="switchTab('about', this)">Về Phái Ân</button>
+  <button class="nav-btn" onclick="switchTab('fan', this)">Fan</button>
+  <button class="nav-btn" onclick="switchTab('stats', this)">Số liệu</button>
+</nav>
+
+<div class="container">
+
+  <!-- MỤC 1: VỀ PHÁI ÂN -->
+  <div id="about" class="section active">
+    <div class="sub-nav">
+      <button class="sub-btn active" onclick="switchSub('about', 'profile', this)">Hồ sơ & SNS</button>
+      <button class="sub-btn" onclick="switchSub('about', 'movies', this)">Phim ảnh</button>
+      <button class="sub-btn" onclick="switchSub('about', 'music', this)">Âm nhạc & Show</button>
     </div>
 
-    <div id="contentArea" class="empty">Đang tải dữ liệu...</div>
+    <div id="about-profile" class="sub-content">
+      <div class="card">
+        <h2>Thông tin cá nhân</h2>
+        <ul>
+          <li><strong>Nghệ danh:</strong> 李沛恩 (lǐ pèi ēn)</li>
+          <li><strong>Tên Tiếng Việt:</strong> Lý Phái Ân (cũng có thể là Lý Bái Ân)</li>
+          <li><strong>Tên Tiếng Anh:</strong> Seeky Li</li>
+          <li><strong>Quê quán:</strong> Hành Dương, Hồ Nam, Trung Quốc</li>
+          <li><strong>Ngày sinh:</strong> 27.06.1997 (Cự Giải)</li>
+          <li><strong>Nhóm máu:</strong> O | <strong>Chiều cao:</strong> 183 cm | <strong>Eo:</strong> 78 cm</li>
+          <li><strong>MBTI:</strong> ISTP | <strong>Nghề nghiệp:</strong> Diễn viên</li>
+          <li><strong>Sở thích:</strong> Bắn cung, tập Gym, chơi thể thao</li>
+          <li><strong>Mùa yêu thích:</strong> Mùa đông | <strong>Đồ uống yêu thích:</strong> Trà sữa Assam</li>
+          <li><strong>Học vấn:</strong> Chuyên ngành Sân khấu, Điện ảnh & Truyền hình (ĐH Dân tộc Tây Nam), sau đó học diễn xuất tại Học viện Hý kịch Thượng Hải.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>SNS Cá nhân chính thức</h2>
+        <ul>
+          <li><strong>Weibo:</strong> 李沛恩Pein_</li>
+          <li><strong>Siêu thoại:</strong> 李沛恩</li>
+          <li><strong>Douyin:</strong> 李沛恩 (ID: 15967027)</li>
+          <li><strong>Rednote (Tiểu Hồng Thư):</strong> 李沛恩 (ID: 237325943)</li>
+          <li><strong>Instagram:</strong> 李沛恩Seeky (ID: seekyli)</li>
+          <li><strong>TikTok:</strong> seekyli (ID: seekyli)</li>
+        </ul>
+      </div>
+      <div id="list-about-profile" class="dynamic-grid"></div>
+    </div>
+
+    <div id="about-movies" class="sub-content" style="display:none;">
+      <div class="card">
+        <h2>Tác phẩm Phim ảnh</h2>
+        <h3>2019</h3>
+        <ul>
+          <li>《烈火英雄》Liệt hỏa anh hùng – vai Tôn Nham (FPT)</li>
+          <li>《走起！我的天才街坊》Tiến lên hàng xóm thiên tài của tôi – vai Frank</li>
+        </ul>
+        <h3>2020</h3>
+        <ul><li>《大赢家》Đại doanh gia – vai Người quan sát</li></ul>
+        <h3>2021</h3>
+        <ul><li>《玉昭令第一季》Ngọc Chiêu Lệnh Phần 1 – vai Lạc Minh (iQIYI)</li></ul>
+        <h3>2022</h3>
+        <ul>
+          <li>《瞄准你的未来》Ngắm trúng tương lai của em – vai Tần Chính (iQIYI)</li>
+          <li>《钢铁意志》Ý Chí Thép – vai Vương Trọng Luân</li>
+          <li><em>Phim ngắn:</em> 《重启人生从现在开始》Khởi động lại cuộc đời, bắt đầu từ bây giờ (Douyin / iQIYI)</li>
+        </ul>
+        <h3>2023</h3>
+        <ul>
+          <li>《长月烬明》Trường Nguyệt Tẫn Minh – vai Bàng Nghi Chi (YOUKU)</li>
+          <li>《全世界都在等你们分手》Cả thế giới đang chờ hai người chia tay – vai Uông Tử Hằng (iQIYI)</li>
+          <li>《突然降临的楚先生》Sở tiên sinh từ trên trời rơi xuống – vai Sở Man (WeTV)</li>
+          <li>《一念关山》Nhất niệm quan sơn – vai Sài Minh</li>
+          <li>《尽欢》Tẫn Hoan – vai Huyễn Vân Hoa (WeTV)</li>
+          <li>《站住！小哑妻》Đứng lại! Cô vợ câm nhỏ bé – vai Cố Minh Diễn (iQIYI)</li>
+        </ul>
+        <h3>2024</h3>
+        <ul>
+          <li>《柳叶摘星辰》Liễu diệp trích tinh thần – vai Mặc Ngôn (iQIYI)</li>
+          <li>《斗罗大陆之燃战魂》Đấu la đại lục: Nhiên Hồn Chiến – vai Ngọc Tiểu Cương lúc trẻ (WeTV)</li>
+        </ul>
+        <h3>2025 & Chờ phát sóng</h3>
+        <ul>
+          <li>《垂涎》ABO Desire: Thèm muốn – vai Cao Đồ (GagaOOlala)</li>
+          <li>《子夜归》Tử dạ quy – vai Hoằng Dịch (VieON, WeTV, FPT)</li>
+          <li><em>Chưa phát sóng:</em> 《隐瞒之事》Che Giấu Và Lừa Dối – vai Tiểu Lương (YOUKU)</li>
+        </ul>
+      </div>
+      <div id="list-about-movies" class="dynamic-grid"></div>
+    </div>
+
+    <div id="about-music" class="sub-content" style="display:none;">
+      <div class="card">
+        <h2>Âm nhạc</h2>
+        <h3>Đơn ca</h3>
+        <ul>
+          <li><strong>2025:</strong> 《骗着 - Lừa dối》 (Bài hát nhân vật Cao Đồ)</li>
+          <li><strong>2026:</strong> 《少年，天空与呼唤 - Thiếu niên, bầu trời và tiếng gọi》</li>
+        </ul>
+        <h3>Hợp tác</h3>
+        <ul>
+          <li><strong>2025:</strong> 《驯服爱欲 - Thuần Phục Ái Dục》 (Desire4)</li>
+          <li><strong>2025:</strong> 《热恋夏季 - Tình yêu cuồng nhiệt mùa hè》 (Lý Phái Ân & Giang Hành)</li>
+          <li><strong>2025:</strong> 《情非得已 - Tình yêu bất đắc dĩ》 (Lý Phái Ân & Giang Hành)</li>
+          <li><strong>2025:</strong> 《恋人未满 - Người yêu chưa trọn vẹn》 (Lý Phái Ân & Giang Hành)</li>
+          <li><strong>2026:</strong> 《春归引 - Xuân Quy Dẫn》 (Desire4)</li>
+          <li><strong>2026:</strong> 《氧化氢 - Hydrogen Oxide》 (Lý Phái Ân & Giang Hành)</li>
+          <li><strong>2026:</strong> 《惶惶不得 - Thấp Thỏm Chẳng Yên》 (Lý Phái Ân & Giang Hành)</li>
+          <li><strong>2026:</strong> 《盛世无争 - Thịnh Thế Vô Tranh》 (Desire4)</li>
+          <li><strong>2026:</strong> 《双龙汇 - Song Long Hội Tụ》 (Desire4)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Chương trình / Show</h2>
+        <ul>
+          <li><strong>2021:</strong> Podcast Ngôi Sao Ánh Sáng và Bóng Tối</li>
+          <li><strong>2021:</strong> Chương trình Tuyển chọn Diễn viên Trẻ "Biển Sao" của Đài Truyền hình Điện ảnh</li>
+        </ul>
+      </div>
+      <div id="list-about-music" class="dynamic-grid"></div>
+    </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getFirestore, collection, getDocs, query, orderBy } from "https://gstatic.com";
+  <!-- MỤC 2: FAN -->
+  <div id="fan" class="section">
+    <div class="sub-nav">
+      Nhận diện Fandom</button>
+      <button class="sub-btn" onclick="switchSub('fan', 'stations', this)">Hậu viện hội & Trạm</button>
+      <button class="sub-btn" onclick="switchSub('fan', 'fansite', this)">Tổng hợp Fansite</button>
+    </div>
 
-    // DÁN MÃ firebaseConfig CỦA BẠN VÀO ĐÂY
-    const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_https://firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_https://appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const contentArea = document.getElementById("contentArea");
-    let allItems = [];
-
-    function renderItems(category = "all") {
-      const filtered = category === "all" ? allItems : allItems.filter(i => i.category === category);
-      if (!filtered.length) {
-        contentArea.className = "empty";
-        contentArea.innerHTML = "Chưa có dữ liệu trong mục này.";
-        return;
-      }
-      contentArea.className = "grid";
-      contentArea.innerHTML = filtered.map(item => `
-        <article class="card">
-          ${item.image ? `<img src="${item.image}" alt="${item.title || ''}" />` : ""}
-          <div class="card-body">
-            ${item.category ? `<span class="badge">${item.category}</span>` : ""}
-            <h2 class="card-title">${item.title || "Chưa có tiêu đề"}</h2>
-            ${item.date ? `<div class="card-date">${item.date}</div>` : ""}
-            <p class="card-desc">${item.description || ""}</p>
-            ${item.link ? `<a class="card-link" href="${item.link}" target="_blank">Xem chi tiết →</a>` : ""}
-          </div>
-        </article>
-      `).join("");
-    }
-
-    async function loadArchive() {
-      try {
-        // Lưu ý: Đổi "archives" thành đúng tên Collection bạn đã tạo trong Firestore
-        const q = query(collection(db, "archives"), orderBy("date", "desc"));
-        const snapshot = await getDocs(q);
-        allItems = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        renderItems("all");
-      } catch (err) {
-        console.error(err);
-        contentArea.className = "empty";
-        contentArea.innerHTML = "Không tải được dữ liệu. Hãy kiểm tra lại tên Collection và Firestore Rules.";
-      }
-    }
-
-    document.getElementById("filterTabs").addEventListener("click", (e) => {
-      if (!e.target.classList.contains("tab-btn")) return;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      renderItems(e.target.dataset.cat);
-    });
-
-    loadArchive();
-  </script>
-</body>
-</html>
+    
+      <div class="card">
+        <h2>Nhận diện Tiểu Ngọc Bội</h2>
+        <ul>
