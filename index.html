@@ -104,20 +104,27 @@
             border: 1.5px dashed transparent;
             border-radius: 5px;
             cursor: pointer;
+            display: block;
+            text-decoration: none;
+            color: var(--text-main);
         }
         .folder-item:hover { background: #eef8fd; border-color: var(--border-dark); }
         .folder-icon { font-size: 34px; display: block; margin-bottom: 6px; }
-        .folder-name { font-size: 13px; font-weight: bold; }
-        #content-viewer { display: none; }
+        .folder-name { font-size: 13px; font-weight: bold; display: block; }
+        .cat-group { display: none; }
+        .cat-group.active { display: grid; }
+        .detail-box { display: none; }
+        .detail-box.active { display: block; }
         .post-card {
             border: 1.5px solid var(--border-dark);
             background: #fafdff;
             padding: 14px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             border-radius: 4px;
         }
         .post-card h3 { font-size: 16px; color: var(--accent); margin-bottom: 4px; }
         .post-date { font-size: 12px; color: #608299; display: block; margin-bottom: 8px; }
+        .post-card p { font-size: 14px; line-height: 1.6; }
         .two-col {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -190,63 +197,52 @@
     <div class="window" id="welcome-window">
         <div class="window-header">
             <span>💻 welcome.exe — Li Peien OS</span>
-            <button class="win-btn" onclick="toggleWindow('welcome-window')">✕</button>
+            <button class="win-btn" onclick="hideEl('welcome-window')">✕</button>
         </div>
         <div class="window-body">
             <h1>CHÀO MỪNG ĐẾN VỚI LI PEIEN ARCHIVE</h1>
             <p>Không gian lưu trữ hình ảnh, phim ảnh, kỷ niệm của fan và hướng dẫn chạy số liệu cho Lý Phái Ân. Chọn 1 trong 3 khu vực bên dưới để bắt đầu nhé!</p>
-            <button class="retro-btn" onclick="toggleMusic()">🎵 Bật / Tắt Nhạc</button>
-            <button class="retro-btn" onclick="toggleWindow('welcome-window')">Bắt đầu khám phá →</button>
+            <button class="retro-btn" onclick="hideEl('welcome-window')">Bắt đầu khám phá →</button>
         </div>
     </div>
 
     <div class="window" id="explorer-window">
         <div class="window-header">
             <span>📁 01 / FILE EXPLORER — Kho Lưu Trữ Chính</span>
-            <button class="win-btn" onclick="toggleWindow('explorer-window')">_</button>
+            <button class="win-btn" onclick="hideEl('explorer-window')">_</button>
         </div>
         <div class="window-body">
             <div class="category-tabs">
-                <button class="retro-btn active-tab" id="btn-paian" onclick="switchCategory('paian')">💙 1. Về Phái Ân</button>
-                <button class="retro-btn" id="btn-fan" onclick="switchCategory('fan')">⭐ 2. Về Fan</button>
-                <button class="retro-btn" id="btn-data" onclick="switchCategory('data')">📊 3. Hướng dẫn số liệu</button>
+                <button class="retro-btn active-tab" id="tab-paian" onclick="showCat('paian')">💙 1. Về Phái Ân</button>
+                <button class="retro-btn" id="tab-fan" onclick="showCat('fan')">⭐ 2. Về Fan</button>
+                <button class="retro-btn" id="tab-data" onclick="showCat('data')">📊 3. Hướng dẫn số liệu</button>
             </div>
-            <div class="address-bar">📂 Đường dẫn: <strong id="current-path">C:\LiPeien\Ve_Phai_An\</strong></div>
-            <div class="folder-grid" id="folder-container"></div>
-        </div>
-    </div>
+            <div class="address-bar">📂 Đường dẫn: <strong id="path-text">C:\LiPeien\Ve_Phai_An\</strong></div>
 
-    <div class="window" id="content-viewer">
-        <div class="window-header pink">
-            <span>📄 <span id="viewer-title">Chi tiết thư mục</span></span>
-            <button class="win-btn" onclick="closeViewer()">✕</button>
-        </div>
-        <div class="window-body" id="viewer-body"></div>
-    </div>
-
-    <div class="two-col">
-        <div class="window">
-            <div class="window-header"><span>⏰ calendar.app</span></div>
-            <div class="window-body">
-                <p style="font-size:13px; margin-bottom:6px;">Đếm ngược sự kiện sắp tới:</p>
-                <h2 id="countdown" style="color:var(--accent); font-size:17px; margin-bottom:8px;">Đang tính...</h2>
-                <p style="font-size:12px;">Theo dõi lịch trình mới nhất tại mục <strong>Cập nhật</strong>!</p>
-            </div>
-        </div>
-        <div class="window">
-            <div class="window-header"><span>✨ daily_fact.txt</span></div>
-            <div class="window-body">
-                <div class="flip-card" onclick="flipFact()">
-                    <p id="fact-text" style="font-size:13px; font-weight:bold;">💡 Bấm vào thẻ này để xem một mẩu chuyện ngẫu nhiên về Phái Ân!</p>
+            <!-- NHÓM 1: VỀ PHÁI ÂN -->
+            <div class="folder-grid cat-group active" id="group-paian">
+                <div class="folder-item" onclick="openDetail('detail-hoso', 'Hồ sơ')">
+                    <span class="folder-icon">🪪</span>
+                    <span class="folder-name">Hồ sơ</span>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="taskbar">
-        <div class="taskbar-left">
-            <button class="start-btn" onclick="resetDesktop()">✦ Start</button>
-            <div class="task-tab" onclick="toggleWindow('welcome-window')">welcome.exe</div>
-            <div class="task-tab" onclick="toggleWindow('explorer-window')">explorer.exe</div>
-        </div>
-        <div class="taskbar-right">
+                <div class="folder-item" onclick="openDetail('detail-sunghiep', 'Sự nghiệp')">
+                    <span class="folder-icon">🏆</span>
+                    <span class="folder-name">Sự nghiệp</span>
+                </div>
+                <div class="folder-item" onclick="openDetail('detail-phimanh', 'Phim ảnh')">
+                    <span class="folder-icon">🎬</span>
+                    <span class="folder-name">Phim ảnh</span>
+                </div>
+                <div class="folder-item" onclick="openDetail('detail-hoatdong', 'Hoạt động')">
+                    <span class="folder-icon">🎤</span>
+                    <span class="folder-name">Hoạt động</span>
+                </div>
+                <div class="folder-item" onclick="openDetail('detail-capnhat', 'Cập nhật')">
+                    <span class="folder-icon">📢</span>
+                    <span class="folder-name">Cập nhật</span>
+                </div>
+                <div class="folder-item" onclick="openDetail('detail-thuvien', 'Thư viện')">
+                    <span class="folder-icon">🖼️</span>
+                    <span class="folder-name">Thư viện</span>
+                </div>
+                <div class="folder-item" onclick="openDetail('detail-nguontulieu', 'Nguồn tư liệu')">
