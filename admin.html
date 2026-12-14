@@ -14,6 +14,7 @@
     button:hover { background: #9AD3EE; }
     .btn-danger { background: #FEE2E2; color: #991B1B; padding: 0.4rem 0.8rem; font-size: 0.85rem; margin-top: 0.5rem; }
     .item-row { border-bottom: 1px solid #E2E8F0; padding: 0.8rem 0; display: flex; justify-content: space-between; align-items: center; }
+    #login-msg { margin-top: 1rem; color: #DC2626; font-size: 0.9rem; font-weight: 500; }
   </style>
 </head>
 <body>
@@ -21,13 +22,14 @@
 <div class="box" id="login-box" style="text-align:center;">
   <h2>PEIEN ARCHIVE • Quản trị viên</h2>
   <p>Vui lòng đăng nhập bằng Gmail được cấp quyền để chỉnh sửa website.</p>
-  <button id="btn-login">Đăng nhập bằng Google</button>
+  <button id="btn-login" type="button">Đăng nhập bằng Google</button>
+  <p id="login-msg"></p>
 </div>
 
 <div class="box" id="admin-box" style="display:none;">
   <div style="display:flex; justify-content:space-between; align-items:center;">
     <h2>Thêm nội dung mới</h2>
-    <button id="btn-logout" style="margin:0; background:#E2E8F0;">Đăng xuất</button>
+    <button id="btn-logout" type="button" style="margin:0; background:#E2E8F0;">Đăng xuất</button>
   </div>
 
   <label>Chọn mục hiển thị trên website:</label>
@@ -59,7 +61,7 @@
   <label>Tải ảnh từ máy (tùy chọn):</label>
   <input type="file" id="image-file" accept="image/*">
 
-  <button id="btn-save">Lưu lên website</button>
+  <button id="btn-save" type="button">Lưu lên website</button>
   <p id="status" style="margin-top:0.8rem; font-weight:600; color:#0284C7;"></p>
 
   <hr style="margin: 2rem 0; border: 0; border-top: 1px solid #E2E8F0;">
@@ -68,106 +70,130 @@
 </div>
 
 <script type="module">
-  const host = "www.gstatic" + ".com";
-  const base = "https://" + host + "/firebasejs/10.8.0/";
-  const { initializeApp } = await import(base + "firebase-app.js");
-  const { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } = await import(base + "firebase-auth.js");
-  const { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } = await import(base + "firebase-firestore.js");
+  const loginMsg = document.getElementById("login-msg");
+  const btnLogin = document.getElementById("btn-login");
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyCAUD-I8W8l-7TTZxjODUSGPqNyyRyW5sU",
-    authDomain: "lipeien-s-profile." + "firebaseapp.com",
-    projectId: "lipeien-s-profile",
-    storageBucket: "lipeien-s-profile.firebasestorage.app",
-    messagingSenderId: "314529672353",
-    appId: "1:314529672353:web:4ca22391c4cbde657454e0",
-    measurementId: "G-98D6GN4BCH"
-  };
+  try {
+    const host = "www.gstatic" + ".com";
+    const base = "https://" + host + "/firebasejs/10.8.0/";
+    const { initializeApp } = await import(base + "firebase-app.js");
+    const { getAuth, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, onAuthStateChanged, signOut } = await import(base + "firebase-auth.js");
+    const { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } = await import(base + "firebase-firestore.js");
 
-  const CLOUD_NAME = "wdpzoo4w";
-  const UPLOAD_PRESET = "peien_upload";
-  const ADMIN_EMAIL = "thanhannhuocthuy@gmail.com";
+    const firebaseConfig = {
+      apiKey: "AIzaSyCAUD-I8W8l-7TTZxjODUSGPqNyyRyW5sU",
+      authDomain: "lipeien-s-profile." + "firebaseapp.com",
+      projectId: "lipeien-s-profile",
+      storageBucket: "lipeien-s-profile.firebasestorage.app",
+      messagingSenderId: "314529672353",
+      appId: "1:314529672353:web:4ca22391c4cbde657454e0",
+      measurementId: "G-98D6GN4BCH"
+    };
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const provider = new GoogleAuthProvider();
+    const CLOUD_NAME = "wdpzoo4w";
+    const UPLOAD_PRESET = "peien_upload";
+    const ADMIN_EMAIL = "thanhannhuocthuy@gmail.com";
 
-  onAuthStateChanged(auth, (user) => {
-    if (user && user.email === ADMIN_EMAIL) {
-      document.getElementById("login-box").style.display = "none";
-      document.getElementById("admin-box").style.display = "block";
-      loadItems();
-    } else {
-      if (user) { alert("Tài khoản này không có quyền quản trị!"); signOut(auth); }
-      document.getElementById("login-box").style.display = "block";
-      document.getElementById("admin-box").style.display = "none";
-    }
-  });
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
 
-  document.getElementById("btn-login").onclick = () => {
-    signInWithPopup(auth, provider).catch(err => alert("Lỗi đăng nhập: " + err.message));
-  };
-  document.getElementById("btn-logout").onclick = () => signOut(auth);
-
-  document.getElementById("btn-save").onclick = async () => {
-    const status = document.getElementById("status");
-    const category = document.getElementById("category").value;
-    const title = document.getElementById("title").value.trim();
-    const content = document.getElementById("content").value.trim();
-    const file = document.getElementById("image-file").files[0];
-
-    if (!title) { alert("Vui lòng nhập tiêu đề!"); return; }
-    status.innerText = "Đang tải ảnh và lưu dữ liệu...";
-    let imageUrl = "";
-
-    try {
-      if (file) {
-        const formData = new FormData();
-        formData.append("file", file);
-        formData.append("upload_preset", UPLOAD_PRESET);
-        const cloudHost = "api.cloudinary" + ".com";
-        const res = await fetch("https://" + cloudHost + "/v1_1/" + CLOUD_NAME + "/image/upload", { method: "POST", body: formData });
-        const data = await res.json();
-        if (data.secure_url) imageUrl = data.secure_url;
-      }
-
-      await addDoc(collection(db, "archive_items"), {
-        category, title, content, imageUrl, createdAt: serverTimestamp()
-      });
-
-      status.innerText = "Đã lưu thành công lên website!";
-      document.getElementById("title").value = "";
-      document.getElementById("content").value = "";
-      document.getElementById("image-file").value = "";
-      loadItems();
-    } catch (err) {
-      status.innerText = "Lỗi: " + err.message;
-    }
-  };
-
-  async function loadItems() {
-    const listEl = document.getElementById("manage-list");
-    const q = query(collection(db, "archive_items"), orderBy("createdAt", "desc"));
-    const snapshot = await getDocs(q);
-    listEl.innerHTML = snapshot.empty ? "<p>Chưa có mục nào được thêm.</p>" : "";
-    snapshot.forEach((d) => {
-      const item = d.data();
-      const row = document.createElement("div");
-      row.className = "item-row";
-      row.innerHTML = `<div><strong>${item.title}</strong><br><small style="color:#64748B;">Mục: ${item.category}</small></div>`;
-      const delBtn = document.createElement("button");
-      delBtn.className = "btn-danger";
-      delBtn.innerText = "Xóa";
-      delBtn.onclick = async () => {
-        if (confirm("Xóa mục này khỏi website?")) {
-          await deleteDoc(doc(db, "archive_items", d.id));
-          loadItems();
-        }
-      };
-      row.appendChild(delBtn);
-      listEl.appendChild(row);
+    getRedirectResult(auth).catch((err) => {
+      loginMsg.innerText = "Lỗi xác thực: " + err.message;
     });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user && user.email === ADMIN_EMAIL) {
+        document.getElementById("login-box").style.display = "none";
+        document.getElementById("admin-box").style.display = "block";
+        loadItems();
+      } else {
+        if (user) {
+          loginMsg.innerText = "Gmail (" + user.email + ") không có quyền quản trị!";
+          signOut(auth);
+        }
+        document.getElementById("login-box").style.display = "block";
+        document.getElementById("admin-box").style.display = "none";
+      }
+    });
+
+    btnLogin.onclick = async () => {
+      loginMsg.innerText = "Đang mở trang đăng nhập Google...";
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        if (err.code === "auth/popup-blocked" || err.code === "auth/popup-closed-by-user") {
+          signInWithRedirect(auth, provider);
+        } else {
+          loginMsg.innerText = "Lỗi: " + err.message;
+        }
+      }
+    };
+
+    document.getElementById("btn-logout").onclick = () => signOut(auth);
+
+    document.getElementById("btn-save").onclick = async () => {
+      const status = document.getElementById("status");
+      const category = document.getElementById("category").value;
+      const title = document.getElementById("title").value.trim();
+      const content = document.getElementById("content").value.trim();
+      const file = document.getElementById("image-file").files[0];
+
+      if (!title) { alert("Vui lòng nhập tiêu đề!"); return; }
+      status.innerText = "Đang tải ảnh và lưu dữ liệu...";
+      let imageUrl = "";
+
+      try {
+        if (file) {
+          const formData = new FormData();
+          formData.append("file", file);
+          formData.append("upload_preset", UPLOAD_PRESET);
+          const cloudHost = "api.cloudinary" + ".com";
+          const res = await fetch("https://" + cloudHost + "/v1_1/" + CLOUD_NAME + "/image/upload", { method: "POST", body: formData });
+          const data = await res.json();
+          if (data.secure_url) imageUrl = data.secure_url;
+        }
+
+        await addDoc(collection(db, "archive_items"), {
+          category, title, content, imageUrl, createdAt: serverTimestamp()
+        });
+
+        status.innerText = "Đã lưu thành công lên website!";
+        document.getElementById("title").value = "";
+        document.getElementById("content").value = "";
+        document.getElementById("image-file").value = "";
+        loadItems();
+      } catch (err) {
+        status.innerText = "Lỗi lưu dữ liệu: " + err.message;
+      }
+    };
+
+    async function loadItems() {
+      const listEl = document.getElementById("manage-list");
+      const q = query(collection(db, "archive_items"), orderBy("createdAt", "desc"));
+      const snapshot = await getDocs(q);
+      listEl.innerHTML = snapshot.empty ? "<p>Chưa có mục nào được thêm.</p>" : "";
+      snapshot.forEach((d) => {
+        const item = d.data();
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `<div><strong>${item.title}</strong><br><small style="color:#64748B;">Mục: ${item.category}</small></div>`;
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn-danger";
+        delBtn.innerText = "Xóa";
+        delBtn.onclick = async () => {
+          if (confirm("Xóa mục này khỏi website?")) {
+            await deleteDoc(doc(db, "archive_items", d.id));
+            loadItems();
+          }
+        };
+        row.appendChild(delBtn);
+        listEl.appendChild(row);
+      });
+    }
+  } catch (e) {
+    loginMsg.innerText = "Lỗi tải hệ thống: " + e.message;
   }
 </script>
 </body>
