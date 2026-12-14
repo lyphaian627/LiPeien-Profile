@@ -1,12 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị - PEIEN ARCHIVE</title>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #F6FBFE; color: #1E293B; padding: 2rem 1rem; }
+    .box { max-width: 650px; margin: 0 auto; background: #fff; padding: 2rem; border-radius: 16px; border: 1px solid #D9EFFA; box-shadow: 0 4px 15px rgba(91,155,184,0.1); }
+    h2 { color: #3A7CA5; margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin: 1rem 0 0.4rem; }
+    input[type="text"], select, textarea { width: 100%; padding: 0.7rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.95rem; }
+    button { background: #B7E4F7; color: #0F293A; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 1rem; }
+    button:hover { background: #9AD3EE; }
+    .btn-danger { background: #FEE2E2; color: #991B1B; padding: 0.4rem 0.8rem; font-size: 0.85rem; margin-top: 0.5rem; }
+    .item-row { border-bottom: 1px solid #E2E8F0; padding: 0.8rem 0; display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+
+<div class="box" id="login-box" style="text-align:center;">
+  <h2>PEIEN ARCHIVE • Quản trị viên</h2>
+  <p>Vui lòng đăng nhập bằng Gmail được cấp quyền để chỉnh sửa website.</p>
+  <button id="btn-login">Đăng nhập bằng Google</button>
+</div>
+
+<div class="box" id="admin-box" style="display:none;">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Thêm nội dung mới</h2>
+    <button id="btn-logout" style="margin:0; background:#E2E8F0;">Đăng xuất</button>
+  </div>
+
+  <label>Chọn mục hiển thị trên website:</label>
+  <select id="category">
+    <optgroup label="1. Về Phái Ân">
+      <option value="about-profile">Về Phái Ân → Hồ sơ & SNS</option>
+      <option value="about-movies">Về Phái Ân → Phim ảnh</option>
+      <option value="about-music">Về Phái Ân → Âm nhạc & Show</option>
+    </optgroup>
+    <optgroup label="2. Fan (Tiểu Ngọc Bội)">
+      Fan → Nhận diện Fandom</option>
+      <option value="fan-stations">Fan → Hậu viện hội & Trạm</option>
+      <option value="fan-fansite">Fan → Tổng hợp Fansite</option>
+    </optgroup>
+    <optgroup label="3. Số liệu">
+      <option value="stats-achievements">Số liệu → Thực tích</option>
+      <option value="stats-brands">Số liệu → Hợp tác thương mại</option>
+      <option value="stats-magazines">Số liệu → Tổng hợp tạp chí</option>
+      <option value="stats-guides">Số liệu → Hướng dẫn làm số liệu</option>
+    </optgroup>
+  </select>
+
+  <label>Tiêu đề:</label>
+  <input type="text" id="title" placeholder="Ví dụ: Tạp chí Harper's Bazaar tháng 5/2026...">
+
+  <label>Nội dung chi tiết:</label>
+  <textarea id="content" rows="5" placeholder="Nhập thông tin, link hoặc các bước hướng dẫn..."></textarea>
+
+  <label>Tải ảnh từ máy (tùy chọn):</label>
+  <input type="file" id="image-file" accept="image/*">
+
+  <button id="btn-save">Lưu lên website</button>
+  <p id="status" style="margin-top:0.8rem; font-weight:600; color:#0284C7;"></p>
+
+  <hr style="margin: 2rem 0; border: 0; border-top: 1px solid #E2E8F0;">
+  <h2>Các mục đã đăng (Quản lý / Xóa)</h2>
+  <div id="manage-list">Đang tải...</div>
+</div>
+
 <script type="module">
-  const CDN = "https://gstatic.com";
-  const { initializeApp } = await import(CDN + "firebase-app.js");
-  const { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } = await import(CDN + "firebase-auth.js");
-  const { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } = await import(CDN + "firebase-firestore.js");
+  const host = "www.gstatic" + ".com";
+  const base = "https://" + host + "/firebasejs/10.8.0/";
+  const { initializeApp } = await import(base + "firebase-app.js");
+  const { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } = await import(base + "firebase-auth.js");
+  const { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } = await import(base + "firebase-firestore.js");
 
   const firebaseConfig = {
     apiKey: "AIzaSyCAUD-I8W8l-7TTZxjODUSGPqNyyRyW5sU",
-    authDomain: "lipeien-s-profile" + ".firebaseapp.com",
+    authDomain: "lipeien-s-profile." + "firebaseapp.com",
     projectId: "lipeien-s-profile",
     storageBucket: "lipeien-s-profile.firebasestorage.app",
     messagingSenderId: "314529672353",
@@ -56,8 +126,8 @@
         const formData = new FormData();
         formData.append("file", file);
         formData.append("upload_preset", UPLOAD_PRESET);
-        const cloudUrl = "https://cloudinary.com" + CLOUD_NAME + "/image/upload";
-        const res = await fetch(cloudUrl, { method: "POST", body: formData });
+        const cloudHost = "api.cloudinary" + ".com";
+        const res = await fetch("https://" + cloudHost + "/v1_1/" + CLOUD_NAME + "/image/upload", { method: "POST", body: formData });
         const data = await res.json();
         if (data.secure_url) imageUrl = data.secure_url;
       }
@@ -100,3 +170,5 @@
     });
   }
 </script>
+</body>
+</html>
