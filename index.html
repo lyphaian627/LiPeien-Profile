@@ -1,208 +1,352 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lý Phái Ân - 李沛恩</title>
-  <style>
-    :root {
-      --primary: #B7E4F7;
-      --primary-dark: #5B9BB8;
-      --bg: #F6FBFE;
-      --card: #FFFFFF;
-      --text: #1E293B;
-      --muted: #64748B;
-      --border: #D9EFFA;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    header {
-      background: linear-gradient(135deg, #B7E4F7 0%, #9AD3EE 100%);
-      padding: 2.5rem 1rem 2rem; text-align: center; color: #0F293A;
-      box-shadow: 0 4px 15px rgba(91, 155, 184, 0.15);
-    }
-    header h1 { font-size: 2rem; letter-spacing: 2px; margin-bottom: 0.3rem; }
-    header p { font-size: 0.95rem; opacity: 0.85; }
-    .main-nav {
-      display: flex; justify-content: center; gap: 0.6rem; padding: 1rem;
-      background: var(--card); border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 100;
-    }
-    .nav-btn {
-      padding: 0.6rem 1.4rem; border: 1.5px solid var(--primary);
-      background: transparent; border-radius: 99px; cursor: pointer;
-      font-weight: 600; color: var(--primary-dark); transition: 0.2s;
-    }
-    .nav-btn.active, .nav-btn:hover { background: var(--primary); color: #0F293A; }
-    .container { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem 3rem; }
-    .section { display: none; }
-    .section.active { display: block; }
-    .sub-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
-    .sub-btn {
-      padding: 0.45rem 1rem; border: none; background: #E3F4FC;
-      border-radius: 8px; cursor: pointer; font-size: 0.9rem; color: #1E4E68; font-weight: 500;
-    }
-    .sub-btn.active { background: var(--primary-dark); color: #fff; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.5rem; margin-bottom: 1.2rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-    }
-    .card h2 { color: var(--primary-dark); font-size: 1.25rem; margin-bottom: 1rem; border-left: 4px solid var(--primary); padding-left: 0.7rem; }
-    .card h3 { font-size: 1.05rem; margin: 1rem 0 0.5rem; color: #0F293A; }
-    ul { padding-left: 1.2rem; }
-    li { margin-bottom: 0.45rem; }
-    a { color: var(--primary-dark); text-decoration: none; font-weight: 500; }
-    a:hover { text-decoration: underline; }
-    .color-badge {
-      display: inline-block; padding: 0.25rem 0.8rem; border-radius: 6px;
-      background: #B7E4F7; color: #0F293A; font-weight: 700; border: 1px solid #8ECAE6;
-    }
-    .dynamic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
-    .post-card { background: #FAFDFE; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; padding: 1rem; }
-    .post-card img { width: 100%; border-radius: 8px; margin-bottom: 0.7rem; object-fit: cover; max-height: 260px; }
-    .post-card h4 { margin-bottom: 0.4rem; color: #0F293A; }
-    .post-card p { font-size: 0.92rem; white-space: pre-line; color: var(--text); }
-    footer { text-align: center; padding: 1.5rem; color: var(--muted); font-size: 0.85rem; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Archive OS</title>
+    <style>
+        /* BẢNG MÀU & CẤU HÌNH CHUNG */
+        :root {
+            --bg-desktop: #e6f4fa;
+            --grid-line: #cce7f5;
+            --win-bg: #ffffff;
+            --win-header: #89cff0;
+            --win-header-text: #10375c;
+            --border-dark: #4a7c9b;
+            --border-light: #ffffff;
+            --btn-bg: #d9f0fa;
+            --text-main: #1b3649;
+            --accent: #3a86b7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--bg-desktop);
+            background-image: 
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 28px 28px;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 55px; /* Chừa chỗ cho thanh Taskbar */
+            overflow-x: hidden;
+        }
+
+        /* KHUNG CỬA SỔ RETRO */
+        .window {
+            background: var(--win-bg);
+            border: 2px solid var(--border-dark);
+            box-shadow: 4px 4px 0px rgba(74, 124, 155, 0.35);
+            border-radius: 4px;
+            margin: 20px auto;
+            max-width: 900px;
+            width: 94%;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .window-header {
+            background: linear-gradient(90deg, var(--win-header), #b7e4f7);
+            color: var(--win-header-text);
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-dark);
+            user-select: none;
+        }
+
+        .window-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 5px;
+        }
+
+        .win-btn {
+            background: var(--win-bg);
+            border: 1.5px solid var(--border-dark);
+            color: var(--text-main);
+            width: 22px;
+            height: 22px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+        }
+
+        .win-btn:hover {
+            background: var(--win-header);
+        }
+
+        .window-body {
+            padding: 18px;
+        }
+
+        /* CỬA SỔ CHÀO MỪNG (POPUP) */
+        #welcome-window {
+            max-width: 520px;
+            margin-top: 30px;
+            border-width: 2.5px;
+        }
+
+        .welcome-box {
+            text-align: center;
+            padding: 10px 5px;
+        }
+
+        .welcome-box h1 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .welcome-box p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .retro-action-btn {
+            background: var(--btn-bg);
+            border: 2px solid var(--border-dark);
+            padding: 8px 16px;
+            font-weight: bold;
+            color: var(--text-main);
+            cursor: pointer;
+            border-radius: 3px;
+            box-shadow: 2px 2px 0px var(--border-dark);
+            font-size: 13px;
+        }
+
+        .retro-action-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: none;
+        }
+
+        /* THANH ĐỊA CHỈ FILE EXPLORER */
+        .address-bar {
+            background: #f2f9fc;
+            border: 1.5px solid var(--border-dark);
+            padding: 6px 10px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* LƯỚI THƯ MỤC */
+        .folder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 16px;
+            text-align: center;
+        }
+
+        .folder-item {
+            padding: 12px 8px;
+            border: 1px dashed transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .folder-item:hover {
+            background: #eef8fd;
+            border-color: var(--border-dark);
+        }
+
+        .folder-icon {
+            font-size: 36px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .folder-name {
+            font-size: 13px;
+            font-weight: bold;
+            word-break: break-word;
+        }
+
+        /* KHU VỰC HIỂN THỊ NỘI DUNG THƯ MỤC */
+        #content-viewer {
+            display: none;
+        }
+
+        .post-card {
+            border: 1.5px solid var(--border-dark);
+            background: #fafdff;
+            padding: 14px;
+            margin-bottom: 12px;
+            border-radius: 3px;
+        }
+
+        .post-card h3 {
+            font-size: 16px;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .post-date {
+            font-size: 12px;
+            color: #608299;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .post-card p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* LƯỚI 2 CỘT CHO LỊCH & TRÌNH PHÁT */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 900px;
+            width: 94%;
+            margin: 0 auto;
+        }
+
+        .two-col .window {
+            width: 100%;
+            margin: 0;
+        }
+
+        /* THẺ LẬT (FLIP CARD) */
+        .flip-card {
+            background: #f0f9fd;
+            border: 1.5px dashed var(--border-dark);
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* THANH TASKBAR DƯỚI CÙNG */
+        .taskbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(180deg, #b7e4f7, #89cff0);
+            border-top: 2px solid var(--border-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            z-index: 999;
+        }
+
+        .taskbar-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .start-btn {
+            background: #ffffff;
+            border: 2px solid var(--border-dark);
+            padding: 4px 12px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 1.5px 1.5px 0px var(--border-dark);
+        }
+
+        .task-tab {
+            background: #e6f4fa;
+            border: 1.5px solid var(--border-dark);
+            padding: 4px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .task-tab.active {
+            background: #ffffff;
+            font-weight: bold;
+        }
+
+        .taskbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e6f4fa;
+            border: 1.5px solid var(--border-dark);
+            padding: 3px 10px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 650px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+            .folder-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
 </head>
 <body>
 
-<header>
-  <h1>PEIEN ARCHIVE</h1>
-  <p>Lưu trữ thông tin Lý Phái Ân • 李沛恩 (Seeky Li)</p>
-</header>
-
-<nav class="main-nav">
-  <button type="button" class="nav-btn active" onclick="switchTab('about', this)">Về Phái Ân</button>
-  <button type="button" class="nav-btn" onclick="switchTab('fan', this)">Fan</button>
-  <button type="button" class="nav-btn" onclick="switchTab('stats', this)">Số liệu</button>
-</nav>
-
-<div class="container">
-
-  <!-- MỤC 1: VỀ PHÁI ÂN -->
-  <div id="about" class="section active">
-    <div class="sub-nav">
-      <button type="button" class="sub-btn active" onclick="switchSub('about', 'profile', this)">Hồ sơ & SNS</button>
-      <button type="button" class="sub-btn" onclick="switchSub('about', 'movies', this)">Phim ảnh</button>
-      <button type="button" class="sub-btn" onclick="switchSub('about', 'music', this)">Âm nhạc & Show</button>
+    <!-- 1. CỬA SỔ CHÀO MỪNG -->
+    <div class="window" id="welcome-window">
+        <div class="window-header">
+            <div class="window-title"><span>💻</span> welcome.exe</div>
+            <div class="window-controls">
+                <button class="win-btn" onclick="toggleWindow('welcome-window')">✕</button>
+            </div>
+        </div>
+        <div class="window-body welcome-box">
+            <h1>CHÀO MỪNG ĐẾN VỚI ARCHIVE OS</h1>
+            <p>Không gian lưu trữ hình ảnh, video, lịch trình và những kỷ niệm đáng nhớ. Bấm vào từng thư mục bên dưới để khám phá nhé!</p>
+            <button class="retro-action-btn" onclick="toggleMusic()">🎵 Bật / Tắt Nhạc Nền</button>
+            <button class="retro-action-btn" onclick="toggleWindow('welcome-window')">Bắt đầu khám phá →</button>
+        </div>
     </div>
 
-    <div id="about-profile" class="sub-content">
-      <div class="card">
-        <h2>Thông tin cá nhân</h2>
-        <ul>
-          <li><strong>Nghệ danh:</strong> 李沛恩 (lǐ pèi ēn)</li>
-          <li><strong>Tên Tiếng Việt:</strong> Lý Phái Ân (cũng có thể là Lý Bái Ân)</li>
-          <li><strong>Tên Tiếng Anh:</strong> Seeky Li</li>
-          <li><strong>Quê quán:</strong> Hành Dương, Hồ Nam, Trung Quốc</li>
-          <li><strong>Ngày sinh:</strong> 27.06.1997 (Cự Giải)</li>
-          <li><strong>Nhóm máu:</strong> O | <strong>Chiều cao:</strong> 183 cm | <strong>Eo:</strong> 78 cm</li>
-          <li><strong>MBTI:</strong> ISTP | <strong>Nghề nghiệp:</strong> Diễn viên</li>
-          <li><strong>Sở thích:</strong> Bắn cung, tập Gym, chơi thể thao</li>
-          <li><strong>Mùa yêu thích:</strong> Mùa đông | <strong>Đồ uống yêu thích:</strong> Trà sữa Assam</li>
-          <li><strong>Học vấn:</strong> Chuyên ngành Sân khấu, Điện ảnh & Truyền hình (ĐH Dân tộc Tây Nam), sau đó học diễn xuất tại Học viện Hý kịch Thượng Hải.</li>
-        </ul>
-      </div>
+    <!-- 2. CỬA SỔ FILE EXPLORER (KHO LƯU TRỮ) -->
+    <div class="window" id="explorer-window">
+        <div class="window-header">
+            <div class="window-title"><span>📁</span> 01 / FILE EXPLORER - Kho Lưu Trữ</div>
+            <div class="window-controls">
+                <button class="win-btn" onclick="toggleWindow('explorer-window')">_</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="address-bar">
+                <span>📂 Đường dẫn:</span>
+                <strong id="current-path">C:\Archive\Trang_Chu\</strong>
+            </div>
 
-      <div class="card">
-        <h2>SNS Cá nhân chính thức</h2>
-        <ul>
-          <li><strong>Weibo:</strong> 李沛恩Pein_</li>
-          <li><strong>Siêu thoại:</strong> 李沛恩</li>
-          <li><strong>Douyin:</strong> 李沛恩 (ID: 15967027)</li>
-          <li><strong>Rednote (Tiểu Hồng Thư):</strong> 李沛恩 (ID: 237325943)</li>
-          <li><strong>Instagram:</strong> 李沛恩Seeky (ID: seekyli)</li>
-          <li><strong>TikTok:</strong> seekyli (ID: seekyli)</li>
-        </ul>
-      </div>
-      <div id="list-about-profile" class="dynamic-grid"></div>
-    </div>
-
-    <div id="about-movies" class="sub-content" style="display:none;">
-      <div class="card">
-        <h2>Tác phẩm Phim ảnh</h2>
-        <h3>2019</h3>
-        <ul>
-          <li>《烈火英雄》Liệt hỏa anh hùng – vai Tôn Nham (FPT)</li>
-          <li>《走起！我的天才街坊》Tiến lên hàng xóm thiên tài của tôi – vai Frank</li>
-        </ul>
-        <h3>2020</h3>
-        <ul><li>《大赢家》Đại doanh gia – vai Người quan sát</li></ul>
-        <h3>2021</h3>
-        <ul><li>《玉昭令第一季》Ngọc Chiêu Lệnh Phần 1 – vai Lạc Minh (iQIYI)</li></ul>
-        <h3>2022</h3>
-        <ul>
-          <li>《瞄准你的未来》Ngắm trúng tương lai của em – vai Tần Chính (iQIYI)</li>
-          <li>《钢铁意志》Ý Chí Thép – vai Vương Trọng Luân</li>
-          <li><em>Phim ngắn:</em> 《重启人生从现在开始》Khởi động lại cuộc đời, bắt đầu từ bây giờ (Douyin / iQIYI)</li>
-        </ul>
-        <h3>2023</h3>
-        <ul>
-          <li>《长月烬明》Trường Nguyệt Tẫn Minh – vai Bàng Nghi Chi (YOUKU)</li>
-          <li>《全世界都在等你们分手》Cả thế giới đang chờ hai người chia tay – vai Uông Tử Hằng (iQIYI)</li>
-          <li>《突然降临的楚先生》Sở tiên sinh từ trên trời rơi xuống – vai Sở Man (WeTV)</li>
-          <li>《一念关山》Nhất niệm quan sơn – vai Sài Minh</li>
-          <li>《尽欢》Tẫn Hoan – vai Huyễn Vân Hoa (WeTV)</li>
-          <li>《站住！小哑妻》Đứng lại! Cô vợ câm nhỏ bé – vai Cố Minh Diễn (iQIYI)</li>
-        </ul>
-        <h3>2024</h3>
-        <ul>
-          <li>《柳叶摘星辰》Liễu diệp trích tinh thần – vai Mặc Ngôn (iQIYI)</li>
-          <li>《斗罗大陆之燃战魂》Đấu la đại lục: Nhiên Hồn Chiến – vai Ngọc Tiểu Cương lúc trẻ (WeTV)</li>
-        </ul>
-        <h3>2025 & Chờ phát sóng</h3>
-        <ul>
-          <li>《垂涎》ABO Desire: Thèm muốn – vai Cao Đồ (GagaOOlala)</li>
-          <li>《子夜归》Tử dạ quy – vai Hoằng Dịch (VieON, WeTV, FPT)</li>
-          <li><em>Chưa phát sóng:</em> 《隐瞒之事》Che Giấu Và Lừa Dối – vai Tiểu Lương (YOUKU)</li>
-        </ul>
-      </div>
-      <div id="list-about-movies" class="dynamic-grid"></div>
-    </div>
-
-    <div id="about-music" class="sub-content" style="display:none;">
-      <div class="card">
-        <h2>Âm nhạc</h2>
-        <h3>Đơn ca</h3>
-        <ul>
-          <li><strong>2025:</strong> 《骗着 - Lừa dối》 (Bài hát nhân vật Cao Đồ)</li>
-          <li><strong>2026:</strong> 《少年，天空与呼唤 - Thiếu niên, bầu trời và tiếng gọi》</li>
-        </ul>
-        <h3>Hợp tác</h3>
-        <ul>
-          <li><strong>2025:</strong> 《驯服爱欲 - Thuần Phục Ái Dục》 (Desire4)</li>
-          <li><strong>2025:</strong> 《热恋夏季 - Tình yêu cuồng nhiệt mùa hè》 (Lý Phái Ân & Giang Hành)</li>
-          <li><strong>2025:</strong> 《情非得已 - Tình yêu bất đắc dĩ》 (Lý Phái Ân & Giang Hành)</li>
-          <li><strong>2025:</strong> 《恋人未满 - Người yêu chưa trọn vẹn》 (Lý Phái Ân & Giang Hành)</li>
-          <li><strong>2026:</strong> 《春归引 - Xuân Quy Dẫn》 (Desire4)</li>
-          <li><strong>2026:</strong> 《氧化氢 - Hydrogen Oxide》 (Lý Phái Ân & Giang Hành)</li>
-          <li><strong>2026:</strong> 《惶惶不得 - Thấp Thỏm Chẳng Yên》 (Lý Phái Ân & Giang Hành)</li>
-          <li><strong>2026:</strong> 《盛世无争 - Thịnh Thế Vô Tranh》 (Desire4)</li>
-          <li><strong>2026:</strong> 《双龙汇 - Song Long Hội Tụ》 (Desire4)</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h2>Chương trình / Show</h2>
-        <ul>
-          <li><strong>2021:</strong> Podcast Ngôi Sao Ánh Sáng và Bóng Tối</li>
-          <li><strong>2021:</strong> Chương trình Tuyển chọn Diễn viên Trẻ "Biển Sao" của Đài Truyền hình Điện ảnh</li>
-        </ul>
-      </div>
-      <div id="list-about-music" class="dynamic-grid"></div>
-    </div>
-  </div>
-
-  <!-- MỤC 2: FAN -->
-  <div id="fan" class="section">
-    <div class="sub-nav">
-      Nhận diện Fandom</button>
-      <button type="button" class="sub-btn" onclick="switchSub('fan', 'stations', this)">Hậu viện hội & Trạm</button>
-      <button type="button" class="sub-btn" onclick="switchSub('fan', 'fansite', this)">Tổng hợp Fansite</button>
-    </div>
-
-    
-      <div class="card">
-        <h2>Nhận diện Tiểu Ngọc Bội</h2>
-        <ul>
+            <div class="folder-grid">
+                <div class="folder-item" onclick="openFolder('Hồ Sơ & Tiểu Sử', 'profile')">
+                    <span class="folder-icon">🪪</span>
