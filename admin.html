@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản trị - PEIEN ARCHIVE</title>
+</head>
+<body>
+  <!-- Khu vực chưa đăng nhập -->
+  <div id="login-box">
+    <h2>Đăng nhập quản trị</h2>
+    <button id="btn-login">Đăng nhập bằng Google</button>
+  </div>
+
+  <!-- Khu vực quản trị (ẩn mặc định) -->
+  <div id="admin-box" style="display:none;">
+    <h2>Cập nhật nội dung PEIEN ARCHIVE</h2>
+    <button id="btn-logout">Đăng xuất</button><br><br>
+    
+    <label>Tiêu đề / Tên mục:</label><br>
+    <input type="text" id="title" placeholder="Nhập tiêu đề..."><br><br>
+    
+    <label>Nội dung chi tiết:</label><br>
+    <textarea id="content" rows="5" placeholder="Nhập nội dung..."></textarea><br><br>
+    
+    <label>Chọn ảnh từ máy:</label><br>
+    <input type="file" id="image-file" accept="image/*"><br><br>
+    
+    <button id="btn-save">Lưu lên website</button>
+    <p id="status"></p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://gstatic.com";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://gstatic.com";
+
+    // 1. DÁN MÃ FIREBASE CONFIG CỦA CẬU VÀO ĐÂY
+    const firebaseConfig = {
+      apiKey: "DÁN_API_KEY",
+      authDomain: "DÁN_AUTH_DOMAIN",
+      projectId: "DÁN_PROJECT_ID",
+      storageBucket: "DÁN_STORAGE_BUCKET",
+      messagingSenderId: "DÁN_SENDER_ID",
+      appId: "DÁN_APP_ID"
+    };
+
+    // 2. ĐIỀN THÔNG TIN CLOUDINARY CỦA CẬU
+    const CLOUD_NAME = "ĐIỀN_CLOUD_NAME";
+    const UPLOAD_PRESET = "ĐIỀN_UPLOAD_PRESET";
+    const ADMIN_EMAIL = "thanhannhuocthuy@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    // Kiểm tra trạng thái đăng nhập
+    onAuthStateChanged(auth, (user) => {
+      if (user && user.email === ADMIN_EMAIL) {
+        document.getElementById("login-box").style.display = "none";
+        document.getElementById("admin-box").style.display = "block";
+      } else {
+        if (user) { alert("Gmail này không có quyền quản trị!"); signOut(auth); }
+        document.getElementById("login-box").style.display = "block";
+        document.getElementById("admin-box").style.display = "none";
+      }
+    });
+
+    document.getElementById("btn-login").onclick = () => signInWithPopup(auth, provider);
+    document.getElementById("btn-logout").onclick = () => signOut(auth);
+
+    // Xử lý tải ảnh lên Cloudinary + Lưu chữ vào Firebase
+    document.getElementById("btn-save").onclick = async () => {
+      const status = document.getElementById("status");
+      const title = document.getElementById("title").value;
+      const content = document.getElementById("content").value;
+      const file = document.getElementById("image-file").files[0];
+
+      status.innerText = "Đang tải lên...";
+      let imageUrl = "";
+
+      try {
+        if (file) {
+          const formData = new FormData();
+          formData.append("file", file);
+          formData.append("upload_preset", UPLOAD_PRESET);
+          const res = await fetch(`https://cloudinary.com{CLOUD_NAME}/image/upload`, { method: "POST", body: formData });
+          const data = await res.json();
+          imageUrl = data.secure_url;
+        }
+
+        await addDoc(collection(db, "posts"), {
+          title: title,
+          content: content,
+          imageUrl: imageUrl,
+          createdAt: serverTimestamp()
+        });
+
+        status.innerText = "Đã lưu thành công lên website!";
+      } catch (err) {
+        status.innerText = "Có lỗi xảy ra: " + err.message;
+      }
+    };
+  </script>
+</body>
+</html>
