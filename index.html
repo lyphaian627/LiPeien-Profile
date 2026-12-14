@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Archive OS</title>
+    <title>Archive OS</title>
     <style>
-        /* BẢNG MÀU & CẤU HÌNH CHUNG */
         :root {
             --bg-desktop: #e6f4fa;
             --grid-line: #cce7f5;
@@ -13,44 +12,29 @@
             --win-header: #89cff0;
             --win-header-text: #10375c;
             --border-dark: #4a7c9b;
-            --border-light: #ffffff;
             --btn-bg: #d9f0fa;
             --text-main: #1b3649;
             --accent: #3a86b7;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Courier New', Courier, monospace;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', Courier, monospace; }
         body {
             background-color: var(--bg-desktop);
-            background-image: 
-                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
             background-size: 28px 28px;
             color: var(--text-main);
             min-height: 100vh;
-            padding-bottom: 55px; /* Chừa chỗ cho thanh Taskbar */
-            overflow-x: hidden;
+            padding: 15px 0 60px 0;
         }
-
-        /* KHUNG CỬA SỔ RETRO */
         .window {
             background: var(--win-bg);
             border: 2px solid var(--border-dark);
             box-shadow: 4px 4px 0px rgba(74, 124, 155, 0.35);
             border-radius: 4px;
-            margin: 20px auto;
-            max-width: 900px;
+            margin: 0 auto 20px auto;
+            max-width: 880px;
             width: 94%;
             overflow: hidden;
-            transition: all 0.2s ease;
         }
-
         .window-header {
             background: linear-gradient(90deg, var(--win-header), #b7e4f7);
             color: var(--win-header-text);
@@ -63,194 +47,91 @@
             border-bottom: 2px solid var(--border-dark);
             user-select: none;
         }
-
-        .window-title {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .window-controls {
-            display: flex;
-            gap: 5px;
-        }
-
         .win-btn {
             background: var(--win-bg);
             border: 1.5px solid var(--border-dark);
             color: var(--text-main);
-            width: 22px;
-            height: 22px;
-            font-size: 12px;
+            width: 24px;
+            height: 24px;
             font-weight: bold;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             border-radius: 2px;
         }
-
-        .win-btn:hover {
-            background: var(--win-header);
-        }
-
-        .window-body {
-            padding: 18px;
-        }
-
-        /* CỬA SỔ CHÀO MỪNG (POPUP) */
-        #welcome-window {
-            max-width: 520px;
-            margin-top: 30px;
-            border-width: 2.5px;
-        }
-
-        .welcome-box {
-            text-align: center;
-            padding: 10px 5px;
-        }
-
-        .welcome-box h1 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            color: var(--accent);
-        }
-
-        .welcome-box p {
-            font-size: 14px;
-            line-height: 1.6;
-            margin-bottom: 16px;
-        }
-
-        .retro-action-btn {
+        .win-btn:hover { background: var(--win-header); }
+        .window-body { padding: 18px; }
+        #welcome-window { max-width: 520px; text-align: center; }
+        #welcome-window h1 { font-size: 19px; color: var(--accent); margin-bottom: 10px; }
+        #welcome-window p { font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
+        .retro-btn {
             background: var(--btn-bg);
             border: 2px solid var(--border-dark);
-            padding: 8px 16px;
+            padding: 8px 14px;
             font-weight: bold;
             color: var(--text-main);
             cursor: pointer;
             border-radius: 3px;
             box-shadow: 2px 2px 0px var(--border-dark);
             font-size: 13px;
+            margin: 4px;
         }
-
-        .retro-action-btn:active {
-            transform: translate(2px, 2px);
-            box-shadow: none;
-        }
-
-        /* THANH ĐỊA CHỈ FILE EXPLORER */
+        .retro-btn:active { transform: translate(2px, 2px); box-shadow: none; }
         .address-bar {
             background: #f2f9fc;
             border: 1.5px solid var(--border-dark);
             padding: 6px 10px;
             font-size: 13px;
             margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
-
-        /* LƯỚI THƯ MỤC */
         .folder-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 14px;
             text-align: center;
         }
-
         .folder-item {
-            padding: 12px 8px;
+            padding: 12px 6px;
             border: 1px dashed transparent;
             border-radius: 4px;
             cursor: pointer;
-            transition: 0.15s;
         }
-
-        .folder-item:hover {
-            background: #eef8fd;
-            border-color: var(--border-dark);
-        }
-
-        .folder-icon {
-            font-size: 36px;
-            margin-bottom: 6px;
-            display: block;
-        }
-
-        .folder-name {
-            font-size: 13px;
-            font-weight: bold;
-            word-break: break-word;
-        }
-
-        /* KHU VỰC HIỂN THỊ NỘI DUNG THƯ MỤC */
-        #content-viewer {
-            display: none;
-        }
-
+        .folder-item:hover { background: #eef8fd; border-color: var(--border-dark); }
+        .folder-icon { font-size: 34px; display: block; margin-bottom: 6px; }
+        .folder-name { font-size: 13px; font-weight: bold; }
+        #content-viewer { display: none; }
         .post-card {
             border: 1.5px solid var(--border-dark);
             background: #fafdff;
             padding: 14px;
-            margin-bottom: 12px;
-            border-radius: 3px;
+            margin-bottom: 10px;
         }
-
-        .post-card h3 {
-            font-size: 16px;
-            color: var(--accent);
-            margin-bottom: 6px;
-        }
-
-        .post-date {
-            font-size: 12px;
-            color: #608299;
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .post-card p {
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        /* LƯỚI 2 CỘT CHO LỊCH & TRÌNH PHÁT */
+        .post-card h3 { font-size: 16px; color: var(--accent); margin-bottom: 4px; }
+        .post-date { font-size: 12px; color: #608299; display: block; margin-bottom: 8px; }
         .two-col {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
-            max-width: 900px;
+            max-width: 880px;
             width: 94%;
-            margin: 0 auto;
+            margin: 0 auto 20px auto;
         }
-
-        .two-col .window {
-            width: 100%;
-            margin: 0;
-        }
-
-        /* THẺ LẬT (FLIP CARD) */
+        .two-col .window { width: 100%; margin: 0; }
         .flip-card {
             background: #f0f9fd;
             border: 1.5px dashed var(--border-dark);
             padding: 16px;
             text-align: center;
             cursor: pointer;
-            min-height: 110px;
+            min-height: 100px;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
         }
-
-        /* THANH TASKBAR DƯỚI CÙNG */
         .taskbar {
             position: fixed;
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 40px;
+            height: 42px;
             background: linear-gradient(180deg, #b7e4f7, #89cff0);
             border-top: 2px solid var(--border-dark);
             display: flex;
@@ -259,94 +140,114 @@
             padding: 0 10px;
             z-index: 999;
         }
-
-        .taskbar-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            overflow-x: auto;
-        }
-
+        .taskbar-left { display: flex; align-items: center; gap: 6px; overflow-x: auto; }
         .start-btn {
             background: #ffffff;
             border: 2px solid var(--border-dark);
-            padding: 4px 12px;
+            padding: 4px 10px;
             font-weight: bold;
             font-size: 13px;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            box-shadow: 1.5px 1.5px 0px var(--border-dark);
         }
-
         .task-tab {
             background: #e6f4fa;
             border: 1.5px solid var(--border-dark);
-            padding: 4px 10px;
+            padding: 4px 8px;
             font-size: 12px;
             cursor: pointer;
             white-space: nowrap;
         }
-
-        .task-tab.active {
-            background: #ffffff;
-            font-weight: bold;
-        }
-
         .taskbar-right {
-            display: flex;
-            align-items: center;
-            gap: 10px;
             background: #e6f4fa;
             border: 1.5px solid var(--border-dark);
-            padding: 3px 10px;
+            padding: 3px 8px;
             font-size: 12px;
             font-weight: bold;
         }
-
         @media (max-width: 650px) {
-            .two-col {
-                grid-template-columns: 1fr;
-            }
-            .folder-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
+            .two-col { grid-template-columns: 1fr; }
+            .folder-grid { grid-template-columns: repeat(3, 1fr); }
         }
     </style>
 </head>
 <body>
 
-    <!-- 1. CỬA SỔ CHÀO MỪNG -->
     <div class="window" id="welcome-window">
         <div class="window-header">
-            <div class="window-title"><span>💻</span> welcome.exe</div>
-            <div class="window-controls">
-                <button class="win-btn" onclick="toggleWindow('welcome-window')">✕</button>
-            </div>
+            <span>💻 welcome.exe</span>
+            <button class="win-btn" onclick="toggleWindow('welcome-window')">✕</button>
         </div>
-        <div class="window-body welcome-box">
+        <div class="window-body">
             <h1>CHÀO MỪNG ĐẾN VỚI ARCHIVE OS</h1>
             <p>Không gian lưu trữ hình ảnh, video, lịch trình và những kỷ niệm đáng nhớ. Bấm vào từng thư mục bên dưới để khám phá nhé!</p>
-            <button class="retro-action-btn" onclick="toggleMusic()">🎵 Bật / Tắt Nhạc Nền</button>
-            <button class="retro-action-btn" onclick="toggleWindow('welcome-window')">Bắt đầu khám phá →</button>
+            <button class="retro-btn" onclick="toggleMusic()">🎵 Bật / Tắt Nhạc</button>
+            <button class="retro-btn" onclick="toggleWindow('welcome-window')">Bắt đầu khám phá →</button>
         </div>
     </div>
 
-    <!-- 2. CỬA SỔ FILE EXPLORER (KHO LƯU TRỮ) -->
     <div class="window" id="explorer-window">
         <div class="window-header">
-            <div class="window-title"><span>📁</span> 01 / FILE EXPLORER - Kho Lưu Trữ</div>
-            <div class="window-controls">
-                <button class="win-btn" onclick="toggleWindow('explorer-window')">_</button>
-            </div>
+            <span>📁 01 / FILE EXPLORER - Kho Lưu Trữ</span>
+            <button class="win-btn" onclick="toggleWindow('explorer-window')">_</button>
         </div>
         <div class="window-body">
-            <div class="address-bar">
-                <span>📂 Đường dẫn:</span>
-                <strong id="current-path">C:\Archive\Trang_Chu\</strong>
-            </div>
-
+            <div class="address-bar">📂 Đường dẫn: <strong id="current-path">C:\Archive\Trang_Chu\</strong></div>
             <div class="folder-grid">
-                <div class="folder-item" onclick="openFolder('Hồ Sơ & Tiểu Sử', 'profile')">
+                <div class="folder-item" onclick="openFolder('Hồ sơ', 'profile')">
                     <span class="folder-icon">🪪</span>
+                    <span class="folder-name">Hồ sơ</span>
+                </div>
+                <div class="folder-item" onclick="openFolder('Phim ảnh', 'movies')">
+                    <span class="folder-icon">🎬</span>
+                    <span class="folder-name">Phim ảnh</span>
+                </div>
+                <div class="folder-item" onclick="openFolder('Tạp chí', 'magazine')">
+                    <span class="folder-icon">📰</span>
+                    <span class="folder-name">Tạp chí</span>
+                </div>
+                <div class="folder-item" onclick="openFolder('Hình ảnh', 'gallery')">
+                    <span class="folder-icon">🖼️</span>
+                    <span class="folder-name">Hình ảnh</span>
+                </div>
+                <div class="folder-item" onclick="openFolder('Sự kiện', 'events')">
+                    <span class="folder-icon">📅</span>
+                    <span class="folder-name">Sự kiện</span>
+                </div>
+                <div class="folder-item" onclick="openFolder('Dự án', 'projects')">
+                    <span class="folder-icon">💙</span>
+                    <span class="folder-name">Dự án</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="window" id="content-viewer">
+        <div class="window-header">
+            <span>📄 <span id="viewer-title">Chi tiết thư mục</span></span>
+            <button class="win-btn" onclick="closeViewer()">✕</button>
+        </div>
+        <div class="window-body" id="viewer-body"></div>
+    </div>
+
+    <div class="two-col">
+        <div class="window">
+            <div class="window-header"><span>⏰ calendar.app</span></div>
+            <div class="window-body">
+                <p style="font-size:13px; margin-bottom:6px;">Sự kiện đặc biệt sắp tới:</p>
+                <h2 id="countdown" style="color:var(--accent); font-size:17px; margin-bottom:8px;">Đang tính...</h2>
+                <p style="font-size:12px;">Đừng quên theo dõi thông báo mới tại mục Sự kiện!</p>
+            </div>
+        </div>
+        <div class="window">
+            <div class="window-header"><span>✨ daily_fact.txt</span></div>
+            <div class="window-body">
+                <div class="flip-card" onclick="flipFact()">
+                    <p id="fact-text" style="font-size:13px; font-weight:bold;">💡 Bấm vào thẻ này để xem một mẩu chuyện ngẫu nhiên!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="taskbar">
+        <div class="taskbar-left">
+            <button class="start-btn" onclick="resetDesktop()">💠 Start</button>
